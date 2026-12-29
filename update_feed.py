@@ -8,18 +8,23 @@ import mimetypes
 FEED_BASE_URL = "https://fn-api.cc"
 
 
-def fetch_news():
-    url = "https://prod.fn-api.cc/v1/news"
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-    }
-    req = urllib.request.Request(url, headers=headers)
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+}
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers=HEADERS)
     try:
         with urllib.request.urlopen(req) as response:
             return json.loads(response.read().decode())
     except Exception as e:
-        print(f"Error fetching news: {e}")
+        print(f"Error fetching {url}: {e}")
         return None
+
+
+def fetch_news():
+    return fetch_json("https://prod.fn-api.cc/v1/news")
 
 
 def format_rss_date(date_str):
@@ -50,7 +55,31 @@ def image_mime(url):
     return "image/jpeg"
 
 
-def create_rss(data):
+def add_item(channel, title, body, image=None, date_str=None, key=None):
+    """Append one fully-formed RSS item (link, guid, enclosure)."""
+    title = (title or "").strip()
+    body = (body or "").strip()
+    if not title and not body:
+        return
+    gid = item_guid(title, body, key or "", date_str or "")
+    item = ET.SubElement(channel, "item")
+    ET.SubElement(item, "title").text = title or "Untitled"
+    ET.SubElement(item, "guid", attrib={"isPermaLink": "false"}).text = gid
+    ET.SubElement(item, "link").text = f"{FEED_BASE_URL}/#{gid}"
+    if body:
+        ET.SubElement(item, "description").text = body
+    if image:
+        ET.SubElement(item, "enclosure", attrib={
+            "url": image,
+            "type": image_mime(image),
+            "length": "0",
+        })
+    formatted = format_rss_date(date_str)
+    if formatted:
+        ET.SubElement(item, "pubDate").text = formatted
+
+
+def create_rss(data, season=None):
     rss = ET.Element("rss", version="2.0", attrib={
         "xmlns:media": "http://search.yahoo.com/mrss/"
     })
@@ -58,6 +87,28 @@ def create_rss(data):
     ET.SubElement(channel, "title").text = "FN Api News Feed"
     ET.SubElement(channel, "link").text = FEED_BASE_URL
     ET.SubElement(channel, "description").text = "Automatically updated news from FN Api"
+
+    # Current season news (freshest content; the in-game MOTD feeds are archival)
+    if season and season.get("current"):
+        display = season.get("displayName") or f"Season {season.get('season')}"
+        name = season.get("name")
+        title = f"{display}: {name}" if name else display
+        lines = []
+        if season.get("start"):
+            lines.append(f"Season started {season['start'][:10]}.")
+        if season.get("end"):
+            lines.append(f"Ends {season['end'][:10]} ({season.get('daysRemaining', '?')} days remaining).")
+        if season.get("trailer"):
+            lines.append(f"Trailer: {season['trailer']}")
+        images = season.get("images") or {}
+        add_item(
+            channel,
+            title=title,
+            body=" ".join(lines),
+            image=images.get("icon") or images.get("background"),
+            date_str=season.get("start"),
+            key="season",
+        )
 
     if not data or "data" not in data:
         return
@@ -68,45 +119,16 @@ def create_rss(data):
             if msg.get("hidden", False):
                 continue
 
-            title = (msg.get("title") or "").strip()
-            body = (msg.get("body") or "").strip()
-
-            # Skip empty/junk messages (e.g. category placeholders with no content)
-            if not title and not body:
-                continue
-
-            item = ET.SubElement(channel, "item")
-
-            ET.SubElement(item, "title").text = title or "Untitled"
-
-            # guid: unique per item
-            gid = item_guid(title, body, cat_id, msg.get("lastModified") or category.get("lastModified", ""))
-            ET.SubElement(item, "guid", attrib={
-                "isPermaLink": "false"
-            }).text = gid
-
-            # link: REQUIRED by the Millennium parser - items without a valid
-            # http(s) link are silently dropped. Use a unique fragment per item
-            # so deduplication doesn't collapse items sharing a base URL.
-            ET.SubElement(item, "link").text = f"{FEED_BASE_URL}/#{gid}"
-
-            if body:
-                ET.SubElement(item, "description").text = body
-
-            # Image: the parser only recognizes <enclosure type="image/*"> or
-            # media:content/media:thumbnail. Custom <image> tags are ignored.
-            image = msg.get("image")
-            if image:
-                ET.SubElement(item, "enclosure", attrib={
-                    "url": image,
-                    "type": image_mime(image),
-                    "length": "0",
-                })
-
-            pub_date = msg.get("lastModified") or category.get("lastModified")
-            formatted = format_rss_date(pub_date)
-            if formatted:
-                ET.SubElement(item, "pubDate").text = formatted
+            # The MOTD messages have no per-message date; fall back to the
+            # feed's lastModified. Skip empty/junk messages.
+            add_item(
+                channel,
+                title=(msg.get("title") or "").strip(),
+                body=(msg.get("body") or "").strip(),
+                image=msg.get("image"),
+                date_str=msg.get("lastModified") or category.get("lastModified"),
+                key=cat_id,
+            )
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ")
@@ -118,5 +140,6 @@ def create_rss(data):
 
 if __name__ == "__main__":
     news_data = fetch_news()
-    if news_data:
-        create_rss(news_data)
+    season = (fetch_json("https://prod.fn-api.cc/v1/seasons/current") or {}).get("data")
+    if news_data or season:
+        create_rss(news_data, season)
