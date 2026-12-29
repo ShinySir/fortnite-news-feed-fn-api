@@ -1,6 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>FN Api News Feed</title><link>https://prod.fn-api.cc</link><description>Automatically updated news from FN Api</description><item><title>Keep Your Account Secure</title><description>Avoid scam sites offering free V-Bucks. Epic will never ask for your password. Enable Two-Factor Authentication to help stay secure!</description><image>https://cdn2.unrealengine.com/Fortnite/fortnite-game/battleroyalenews/v42/BR04_MOTD_Shield-1024x512-75eacc957ecc88e76693143b6256ba06159efb76.jpg</image><pubDate>Sun, 12 Sep 2021 17:34:19 GMT</pubDate></item><item><title>Message of the day update</title><description>Commanders, we've moved the Save the World message of the day to appear when you first log into Fortnite! </description><image>https://cdn2.unrealengine.com/Fortnite/fortnite-game/savetheworldnews/StW05_MOTD-1024x512_AntiScam-1024x512-1371b58ec57f89e3e6a5946f4f5b6ad5620edabe.jpg</image><pubDate>Wed, 26 Jul 2023 19:01:18 GMT</pubDate></item><item><title>Keep Your Account Secure</title><description>Avoid scam sites offering free V-Bucks. Epic will never ask for your password. Enable Two-Factor Authentication to help stay secure!</description><image>https://cdn2.unrealengine.com/Fortnite/fortnite-game/battleroyalenews/v42/BR04_MOTD_Shield-1024x512-75eacc957ecc88e76693143b6256ba06159efb76.jpg</image><pubDate>Thu, 10 Sep 2020 08:42:38 GMT</pubDate></item><item><title>HOW DOES IT WORK?</title><description>Play to level up your Battle Pass. Earn XP from a variety of in-game activities like searching chests, eliminating opponents, completing challenges, and more! Level up to unlock over 100 rewards including 1500 V-Bucks!. You can purchase the Battle Pass any time during the season for 950 V-Bucks and retroactively unlock any rewards up to your current level.</description><image>https://cdn2.unrealengine.com/Fortnite/fortnite-game/battle-pass-about/Season_8/11BR_Launch_Upsell_HowDoesItWork-1024x1024-faa688dad8111f0a944c351dd7b11e4bff3562aa.png</image><pubDate>Mon, 14 Oct 2019 20:42:20 GMT</pubDate></item><item><title>WHAT’S INSIDE?</title><description>When you buy the Battle Pass, you’ll instantly receive two exclusive outfits - Turk and Journey! You can earn more exclusive rewards including Emotes, Outfits, Wraps, Pickaxes, Loading Screens and more. You’ll receive a reward each time you level up and for the first time, you can keep leveling up beyond level 100!</description><image>https://cdn2.unrealengine.com/Fortnite/fortnite-game/battle-pass-about/Season_8/11BR_Launch_Upsell_WhatsInside-(1)-1024x1024-68356adb3844b46ada633ace2d168af74b446f35.png</image><pubDate>Mon, 14 Oct 2019 20:42:20 GMT</pubDate></item><item><title>New This Season: Medals! </title><description>Battle Pass progression has been entirely reworked this Season. Advance your Battle Pass by completing challenges and earning in-game Medals! Earn daily medals and fill out your punch card to maximize your XP.</description><image>https://cdn2.unrealengine.com/Fortnite/fortnite-game/battle-pass-about/Season_8/11BR_Launch_Upsell_Badges-1024x1024-94b54a7e241b5747d83095feb1e6fc330c49689f.png</image><pubDate>Mon, 14 Oct 2019 20:42:20 GMT</pubDate></item><item><title>Test</title><description>Test</description><image>https://cdn2.unrealengine.com/Fortnite/RUS-Axe-1921x1082-fb41e51e9a280b9752b42e2b94b31e34d5758870.png</image><pubDate>Fri, 10 Nov 2017 15:38:47 GMT</pubDate></item><item><title>The Survive the Storm event is now live!</title><description>Take the pledge:
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>FN Api News Feed</title>
+    <link>https://fn-api.cc</link>
+    <description>Automatically updated news from FN Api</description>
+    <item>
+      <title>Keep Your Account Secure</title>
+      <guid isPermaLink="false">fd308f59ca1662e22f53c6ebf10b449a</guid>
+      <link>https://fn-api.cc/#fd308f59ca1662e22f53c6ebf10b449a</link>
+      <description>Avoid scam sites offering free V-Bucks. Epic will never ask for your password. Enable Two-Factor Authentication to help stay secure!</description>
+      <enclosure url="https://cdn2.unrealengine.com/Fortnite/fortnite-game/battleroyalenews/v42/BR04_MOTD_Shield-1024x512-75eacc957ecc88e76693143b6256ba06159efb76.jpg" type="image/jpeg" length="0" />
+      <pubDate>Sun, 12 Sep 2021 17:34:19 GMT</pubDate>
+    </item>
+    <item>
+      <title>Message of the day update</title>
+      <guid isPermaLink="false">34ddd9bcb01a848613a615178bfb1a4c</guid>
+      <link>https://fn-api.cc/#34ddd9bcb01a848613a615178bfb1a4c</link>
+      <description>Commanders, we've moved the Save the World message of the day to appear when you first log into Fortnite!</description>
+      <enclosure url="https://cdn2.unrealengine.com/Fortnite/fortnite-game/savetheworldnews/StW05_MOTD-1024x512_AntiScam-1024x512-1371b58ec57f89e3e6a5946f4f5b6ad5620edabe.jpg" type="image/jpeg" length="0" />
+      <pubDate>Wed, 26 Jul 2023 19:01:18 GMT</pubDate>
+    </item>
+    <item>
+      <title>Keep Your Account Secure</title>
+      <guid isPermaLink="false">1c6ca11d847452e46968a179d25beeaf</guid>
+      <link>https://fn-api.cc/#1c6ca11d847452e46968a179d25beeaf</link>
+      <description>Avoid scam sites offering free V-Bucks. Epic will never ask for your password. Enable Two-Factor Authentication to help stay secure!</description>
+      <enclosure url="https://cdn2.unrealengine.com/Fortnite/fortnite-game/battleroyalenews/v42/BR04_MOTD_Shield-1024x512-75eacc957ecc88e76693143b6256ba06159efb76.jpg" type="image/jpeg" length="0" />
+      <pubDate>Thu, 10 Sep 2020 08:42:38 GMT</pubDate>
+    </item>
+    <item>
+      <title>HOW DOES IT WORK?</title>
+      <guid isPermaLink="false">f4bbd161492d82e48ae0b5b5d1b18382</guid>
+      <link>https://fn-api.cc/#f4bbd161492d82e48ae0b5b5d1b18382</link>
+      <description>Play to level up your Battle Pass. Earn XP from a variety of in-game activities like searching chests, eliminating opponents, completing challenges, and more! Level up to unlock over 100 rewards including 1500 V-Bucks!. You can purchase the Battle Pass any time during the season for 950 V-Bucks and retroactively unlock any rewards up to your current level.</description>
+      <enclosure url="https://cdn2.unrealengine.com/Fortnite/fortnite-game/battle-pass-about/Season_8/11BR_Launch_Upsell_HowDoesItWork-1024x1024-faa688dad8111f0a944c351dd7b11e4bff3562aa.png" type="image/png" length="0" />
+      <pubDate>Mon, 14 Oct 2019 20:42:20 GMT</pubDate>
+    </item>
+    <item>
+      <title>WHAT’S INSIDE?</title>
+      <guid isPermaLink="false">c6561d6f9b761744fb6123d0c6766bc3</guid>
+      <link>https://fn-api.cc/#c6561d6f9b761744fb6123d0c6766bc3</link>
+      <description>When you buy the Battle Pass, you’ll instantly receive two exclusive outfits - Turk and Journey! You can earn more exclusive rewards including Emotes, Outfits, Wraps, Pickaxes, Loading Screens and more. You’ll receive a reward each time you level up and for the first time, you can keep leveling up beyond level 100!</description>
+      <enclosure url="https://cdn2.unrealengine.com/Fortnite/fortnite-game/battle-pass-about/Season_8/11BR_Launch_Upsell_WhatsInside-(1)-1024x1024-68356adb3844b46ada633ace2d168af74b446f35.png" type="image/png" length="0" />
+      <pubDate>Mon, 14 Oct 2019 20:42:20 GMT</pubDate>
+    </item>
+    <item>
+      <title>New This Season: Medals!</title>
+      <guid isPermaLink="false">35ef6da4a2e4213571b1a3b13cd8cb2c</guid>
+      <link>https://fn-api.cc/#35ef6da4a2e4213571b1a3b13cd8cb2c</link>
+      <description>Battle Pass progression has been entirely reworked this Season. Advance your Battle Pass by completing challenges and earning in-game Medals! Earn daily medals and fill out your punch card to maximize your XP.</description>
+      <enclosure url="https://cdn2.unrealengine.com/Fortnite/fortnite-game/battle-pass-about/Season_8/11BR_Launch_Upsell_Badges-1024x1024-94b54a7e241b5747d83095feb1e6fc330c49689f.png" type="image/png" length="0" />
+      <pubDate>Mon, 14 Oct 2019 20:42:20 GMT</pubDate>
+    </item>
+    <item>
+      <title>Test</title>
+      <guid isPermaLink="false">873f092ee17ea58cae713d0399394c4a</guid>
+      <link>https://fn-api.cc/#873f092ee17ea58cae713d0399394c4a</link>
+      <description>Test</description>
+      <enclosure url="https://cdn2.unrealengine.com/Fortnite/RUS-Axe-1921x1082-fb41e51e9a280b9752b42e2b94b31e34d5758870.png" type="image/png" length="0" />
+      <pubDate>Fri, 10 Nov 2017 15:38:47 GMT</pubDate>
+    </item>
+    <item>
+      <title>The Survive the Storm event is now live!</title>
+      <guid isPermaLink="false">6c74a4de78ed5978a4d9f2a54502e502</guid>
+      <link>https://fn-api.cc/#6c74a4de78ed5978a4d9f2a54502e502</link>
+      <description>Take the pledge:
 Select a target survival time of 3 or 7 nights.
 
 Send Feedback:
-Survive the Storm is still in development. We’d love to hear what you think.</description><pubDate>Tue, 12 Dec 2017 17:14:26 GMT</pubDate></item><item><title>News - login</title><description /><pubDate>Thu, 15 Mar 2018 07:10:22 GMT</pubDate></item></channel></rss>
+Survive the Storm is still in development. We’d love to hear what you think.</description>
+      <pubDate>Tue, 12 Dec 2017 17:14:26 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
