@@ -1,0 +1,33 @@
+name: Update News Feed
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Runs every hour
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Allows manual triggering
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: |
+          pip install requests # If you decide to use requests instead of urllib
+
+      - name: Run update script
+        run: python update_feed.py
+
+      - name: Commit and push
+        uses: ad-myrinet/git-auto-commit-action@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          commit_message: "Update news feed [skip ci]"
