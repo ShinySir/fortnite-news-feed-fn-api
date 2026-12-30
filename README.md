@@ -1,16 +1,31 @@
-# Fortnite News Feed (FN Api)
+# Fortnite News Feed
 
-This repository automatically fetches news feeds from the [FN Api](https://fn-api.cc) and generates an RSS feed.
+Automatically generates an RSS feed combining official [fortnite.com/news](https://www.fortnite.com/news) articles with in-game news from the [FN Api](https://fn-api.cc).
+
+**Live feed:** `https://shinysir.github.io/fortnite-news-feed-fn-api/rss.xml`
 
 ## Features
-- **Automatic Updates:** A GitHub Action runs every hour to fetch the latest news.
-- **Multi-Mode Coverage:** Includes news from Battle Royale, Save the World, Creative, and more.
-- **RSS Format:** Provides a standard `rss.xml` file for use in feed readers or websites.
+
+- **Current news:** Full articles from fortnite.com/news — title, publication date, body text, thumbnail, and category tags — newest first.
+- **In-game news:** Current season info plus Battle Royale, Save the World, and Creative message feeds from FN Api.
+- **Automatic updates:** A GitHub Action runs every hour, regenerates `rss.xml`, and commits it only when something changed.
+- **No dependencies:** Pure Python standard library; nothing to install.
+- **Millennium-compatible:** Items carry unique GUIDs, real permalinks, RFC 822 dates, and `<enclosure type="image/*">` thumbnails, matching what the [Millennium](https://github.com/tsukasa/millennium-external-data-sources) external data sources plugin expects.
 
 ## How it works
-1. `update_feed.py` fetches JSON data from `https://prod.fn-api.cc/v1/news`.
-2. The script parses the JSON and generates an `rss.xml` file.
-3. GitHub Actions commits the updated `rss.xml` back to the repository.
+
+1. `update_feed.py` scrapes the fortnite.com news listing via the site's Remix `.data` endpoints (`https://www.fortnite.com/news.data?lang=en-US`), which are not behind Cloudflare's browser challenge, using a full browser header set to get past Cloudflare's header checks.
+2. Each article's own `.data` endpoint is fetched for its `publishedDate` and full body text (rich-text sections rendered to plain text).
+3. Season data (`/v1/seasons/current`) and in-game news feeds (`/v1/news`) are pulled from FN Api.
+4. Everything is merged, sorted newest first, and written to `rss.xml`.
+5. The GitHub Actions workflow (hourly cron + manual dispatch) runs the script and commits changes with `stefanzweifel/git-auto-commit-action`.
 
 ## Usage
-You can point your RSS reader to the raw URL of the `rss.xml` file in this repository.
+
+Point your RSS reader — or the Millennium plugin's feed source — at:
+
+```
+https://shinysir.github.io/fortnite-news-feed-fn-api/rss.xml
+```
+
+To force an update, run the **Update News Feed** workflow manually from the Actions tab.
