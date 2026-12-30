@@ -2,7 +2,7 @@
 
 Automatically generates an RSS feed combining official [fortnite.com/news](https://www.fortnite.com/news) articles with in-game news from the [FN Api](https://fn-api.cc).
 
-**Live feed:** `https://shinysir.github.io/fortnite-news-feed-fn-api/rss.xml`
+**Live feed:** `https://shinysir.github.io/fortnite-news-feed-xml/rss.xml`
 
 ## Features
 
