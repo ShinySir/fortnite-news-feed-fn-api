@@ -10,7 +10,7 @@ Automatically generates an RSS feed combining official [fortnite.com/news](https
 - **In-game news:** Current season info plus Battle Royale, Save the World, and Creative message feeds from FN Api.
 - **Automatic updates:** A GitHub Action runs every hour, regenerates `rss.xml`, and commits it only when something changed.
 - **No dependencies:** Pure Python standard library; nothing to install.
-- **Millennium-compatible:** Items carry unique GUIDs, real permalinks, RFC 822 dates, and `<enclosure type="image/*">` thumbnails, matching what the [Millennium](https://github.com/tsukasa/millennium-external-data-sources) external data sources plugin expects.
+- **For Millennium External Data Sources Plugin:** Items carry unique GUIDs, real permalinks, RFC 822 dates, and `<enclosure type="image/*">` thumbnails, matching what the [Millennium](https://github.com/tsukasa/millennium-external-data-sources) external data sources plugin expects.
 
 ## How it works
 
